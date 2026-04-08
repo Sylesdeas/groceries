@@ -27,6 +27,7 @@ const INVENTORY = [
  * @returns {number[]} ids of given items
  */
 function getIds(items) {
+  return items.map((item) => item.id);
   // TODO
 }
 
@@ -35,6 +36,7 @@ function getIds(items) {
  * @returns {string[]} categories of given items
  */
 function getCategories(items) {
+  return items.map((item) => item.category);
   // TODO
 }
 
@@ -48,6 +50,9 @@ function getCategories(items) {
  * @returns {string[]} SKUs of given items
  */
 function getSkus(items) {
+  console.log(
+    items.map((item) => `${item.id}#${item.name}#${item.name.length}`),
+  );
   // TODO
 }
 
@@ -56,6 +61,7 @@ function getSkus(items) {
  * @returns {Item[]} all items in the "fruit" category
  */
 function getFruits(items) {
+  console.log(items.filter((item) => item.category === "fruit"));
   // TODO
 }
 
@@ -65,6 +71,7 @@ function getFruits(items) {
  * @returns {Item[]} all items in the given category
  */
 function getItemsByCategory(items, category) {
+  console.log(items.filter((item) => item.category === category));
   // TODO
 }
 
@@ -74,6 +81,7 @@ function getItemsByCategory(items, category) {
  * @returns {Item[]} all cheap items
  */
 function getCheapItems(items) {
+  console.log(items.filter((item) => item.price <= 2.5));
   // TODO
 }
 
@@ -82,6 +90,7 @@ function getCheapItems(items) {
  * @returns {number} the total quantity of all items given
  */
 function countItems(items) {
+  console.log(items.reduce((acc, item) => acc + item.quantity, 0));
   // TODO
 }
 
@@ -90,6 +99,7 @@ function countItems(items) {
  * @returns {number} the cost of purchasing every single item
  */
 function getTotalCost(items) {
+  console.log(items.reduce((acc, item) => acc + item.price * item.quantity, 0));
   // TODO
 }
 
@@ -98,5 +108,11 @@ function getTotalCost(items) {
  * @returns {Item} the item with the highest price
  */
 function getMostExpensiveItem(items) {
-  // TODO
+  console.log(
+    items.reduce((highest, item) =>
+      item.price > highest.price ? item : highest,
+    ),
+    items[0].price,
+  );
 }
+// TODO
